@@ -1,0 +1,78 @@
+[
+    {
+        "dataset": "real_olist",
+        "total_records": 96437,
+        "timestamp_column": "carrier_handover_datetime",
+        "earliest_timestamp": "2016-10-08 10:34:01",
+        "latest_timestamp": "2018-09-11 19:48:28",
+        "train_cutoff": "2018-04-18 15:53:31",
+        "validation_cutoff": "2018-06-25 08:05:00",
+        "partitions": {
+            "train": {
+                "records": 67505,
+                "percentage": 70.0,
+                "start": "2016-10-08 10:34:01",
+                "end": "2018-04-18 15:53:31",
+                "target_mean_hours": 248.6569,
+                "target_median_hours": 191.0861,
+                "target_std_hours": 228.0417
+            },
+            "validation": {
+                "records": 14466,
+                "percentage": 15.0,
+                "start": "2018-04-18 16:03:56",
+                "end": "2018-06-25 08:05:00",
+                "target_mean_hours": 196.6143,
+                "target_median_hours": 152.439,
+                "target_std_hours": 169.9258
+            },
+            "test": {
+                "records": 14466,
+                "percentage": 15.0,
+                "start": "2018-06-25 08:06:00",
+                "end": "2018-09-11 19:48:28",
+                "target_mean_hours": 136.4597,
+                "target_median_hours": 123.6596,
+                "target_std_hours": 108.5149
+            }
+        }
+    },
+    {
+        "dataset": "synthetic_india",
+        "total_records": 50000,
+        "timestamp_column": "pickup_datetime",
+        "earliest_timestamp": "2025-01-01 00:16:13",
+        "latest_timestamp": "2026-12-31 23:41:07",
+        "train_cutoff": "2026-05-26 02:42:47",
+        "validation_cutoff": "2026-09-11 23:10:36",
+        "partitions": {
+            "train": {
+                "records": 35000,
+                "percentage": 70.0,
+                "start": "2025-01-01 00:16:13",
+                "end": "2026-05-26 02:42:47",
+                "target_mean_hours": 47.3244,
+                "target_median_hours": 39.7823,
+                "target_std_hours": 33.3856
+            },
+            "validation": {
+                "records": 7500,
+                "percentage": 15.0,
+                "start": "2026-05-26 03:24:42",
+                "end": "2026-09-11 23:10:36",
+                "target_mean_hours": 48.0602,
+                "target_median_hours": 40.3344,
+                "target_std_hours": 34.178
+            },
+            "test": {
+                "records": 7500,
+                "percentage": 15.0,
+                "start": "2026-09-11 23:16:19",
+                "end": "2026-12-31 23:41:07",
+                "target_mean_hours": 47.452,
+                "target_median_hours": 38.8265,
+                "target_std_hours": 33.8992
+            }
+        }
+    }
+]

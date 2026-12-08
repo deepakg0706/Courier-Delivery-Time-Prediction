@@ -1,0 +1,41 @@
+{
+  "phase": 14,
+  "step": "4",
+  "version": "1.0.0",
+  "verified_utc": "2026-12-07T07:33:44.538295+00:00",
+  "datasets": {
+    "real_olist": {
+      "bundle_hash_verified": true,
+      "metadata_hash_verified": true,
+      "source_artifact_hash_verified": true,
+      "feature_order_verified": true,
+      "metadata_consistency_verified": true,
+      "prediction_smoke_test_rows": 3,
+      "predictions_finite": true,
+      "interval_boundaries_valid": true,
+      "conformal_quantile_hours": 399.6668351806784,
+      "bundle_sha256": "88a2323aa5b67a72028318ab90adf6ce0b63e15458b133e909f6e5cade96ddb0",
+      "metadata_sha256": "d854ccee90031125a118fe87bab214735673cf01d17fc76972d3d582969edd3a",
+      "source_artifact_sha256": "bb88eda9135b3ace82092c76bf3b4d96e7aa736815fcf99aedaaf7eb30f7c657"
+    },
+    "synthetic_india": {
+      "bundle_hash_verified": true,
+      "metadata_hash_verified": true,
+      "source_artifact_hash_verified": true,
+      "feature_order_verified": true,
+      "metadata_consistency_verified": true,
+      "prediction_smoke_test_rows": 3,
+      "predictions_finite": true,
+      "interval_boundaries_valid": true,
+      "conformal_quantile_hours": 38.7377689327123,
+      "bundle_sha256": "6c606680b642ee26334f5cca8e012b98e4f8d437972dda8616947cd8d7951f6c",
+      "metadata_sha256": "eb5e578ffa6ba9c1643b19539a2c9692ee4aefbb072248a264adf630baa8ea82",
+      "source_artifact_sha256": "0fa5c6ec9541f48f48a692019eaf308cb05b9d3c30adb083adb599bf7e85a8a6"
+    }
+  },
+  "manifest_hash_verified": true,
+  "test_partition_accessed": false,
+  "calibration_data_accessed": false,
+  "original_source_artifacts_unchanged": true,
+  "result": "PASSED"
+}

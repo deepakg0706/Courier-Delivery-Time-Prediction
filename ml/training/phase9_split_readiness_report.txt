@@ -1,0 +1,41 @@
+PHASE 9 - TRAINING DATA READINESS
+=================================================================
+
+Proposed chronological split: 70% train / 15% validation / 15% test
+Identical timestamps are kept in the same partition.
+Datasets are evaluated separately.
+No model has been trained in this step.
+
+REAL_OLIST
+-----------------------------------------------------------------
+Records: 96437
+Timestamp: carrier_handover_datetime
+Train cutoff: 2018-04-18 15:53:31
+Validation cutoff: 2018-06-25 08:05:00
+
+train: 67505 records (70.0%)
+  Target mean: 248.6569 hours
+  Target median: 191.0861 hours
+validation: 14466 records (15.0%)
+  Target mean: 196.6143 hours
+  Target median: 152.439 hours
+test: 14466 records (15.0%)
+  Target mean: 136.4597 hours
+  Target median: 123.6596 hours
+
+SYNTHETIC_INDIA
+-----------------------------------------------------------------
+Records: 50000
+Timestamp: pickup_datetime
+Train cutoff: 2026-05-26 02:42:47
+Validation cutoff: 2026-09-11 23:10:36
+
+train: 35000 records (70.0%)
+  Target mean: 47.3244 hours
+  Target median: 39.7823 hours
+validation: 7500 records (15.0%)
+  Target mean: 48.0602 hours
+  Target median: 40.3344 hours
+test: 7500 records (15.0%)
+  Target mean: 47.452 hours
+  Target median: 38.8265 hours

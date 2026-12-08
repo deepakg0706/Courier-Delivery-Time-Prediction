@@ -1,0 +1,43 @@
+﻿# ==========================================
+# COURIER DELIVERY TIME PREDICTION
+# Python 3.12 compatible dependencies
+# ==========================================
+
+# Backend API
+fastapi
+uvicorn[standard]
+
+# Database
+sqlalchemy
+psycopg[binary]
+alembic
+
+# Validation and configuration
+pydantic
+pydantic-settings
+email-validator
+
+# Authentication and password security
+PyJWT[crypto]
+pwdlib[argon2]
+python-multipart
+
+# Data science
+pandas
+numpy
+scipy
+
+# Machine learning
+scikit-learn
+xgboost
+shap
+joblib
+
+# Data visualization
+matplotlib
+seaborn
+
+# Automated testing
+pytest
+pytest-cov
+httpx

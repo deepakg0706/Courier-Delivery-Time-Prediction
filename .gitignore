@@ -1,0 +1,84 @@
+﻿# Python environments
+.venv/
+.pandas_test_venv/
+venv/
+env/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+!.env.sample
+backend/.env
+frontend/.env
+
+# Node / frontend generated files
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+*.tsbuildinfo
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Jupyter generated files
+.ipynb_checkpoints/
+
+# Temporary and backup files
+*.tmp
+*.temp
+*.log
+*.backup
+*.bak
+
+# Local database dumps
+*.sql
+*.dump
+*.bak
+
+# Raw datasets can be large and may have separate licensing terms.
+# Keep dataset documentation and processing code tracked.
+dataset/raw/
+
+# Do not ignore ml/artifacts:
+# serialized model bundles are required for local prediction.
+
+# Generated processed datasets and EDA outputs
+dataset/processed/
+
+# Generated training splits and experiment results
+ml/training/splits/
+ml/training/results/
+
+# Intermediate model experiments (not needed for application inference)
+ml/artifacts/phase9_candidates/
+ml/artifacts/phase10_log_target/
+ml/artifacts/phase10_selected/
+ml/artifacts/phase12_calibrated/
+
+# Keep only the final serialized model bundles for local inference.
+# Phase 14 model artifacts remain trackable.
+
+# Temporary Phase 15.6 model and migration backups
+backend/phase15_6_model_backups/
+
+# Generated API verification reports
+backend/phase15_4_prediction_service_verification.json
+backend/phase15_5_api_verification.json

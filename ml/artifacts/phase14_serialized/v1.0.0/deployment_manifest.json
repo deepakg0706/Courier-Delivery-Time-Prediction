@@ -1,0 +1,63 @@
+{
+  "phase": 14,
+  "version": "1.0.0",
+  "created_utc": "2026-12-07T07:32:35.652125+00:00",
+  "prediction_scenario": "at_pickup_or_carrier_handover",
+  "feature_names": [
+    "item_count",
+    "package_weight_kg",
+    "package_volume_cm3",
+    "pickup_hour_sin",
+    "pickup_hour_cos",
+    "pickup_day_of_week_sin",
+    "pickup_day_of_week_cos",
+    "is_weekend",
+    "is_cross_state",
+    "purchase_to_carrier_hours"
+  ],
+  "feature_count": 10,
+  "dependencies": {
+    "python": "3.12.10",
+    "joblib": "1.6.0",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.18.1",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1"
+  },
+  "datasets": {
+    "real_olist": {
+      "bundle": "ml\\artifacts\\phase14_serialized\\v1.0.0\\real_olist\\model_bundle.joblib",
+      "metadata": "ml\\artifacts\\phase14_serialized\\v1.0.0\\real_olist\\model_metadata.json",
+      "bundle_sha256": "88a2323aa5b67a72028318ab90adf6ce0b63e15458b133e909f6e5cade96ddb0",
+      "metadata_sha256": "d854ccee90031125a118fe87bab214735673cf01d17fc76972d3d582969edd3a",
+      "bundle_size_bytes": 379375,
+      "metadata_size_bytes": 4642,
+      "source_artifact_sha256": "bb88eda9135b3ace82092c76bf3b4d96e7aa736815fcf99aedaaf7eb30f7c657",
+      "feature_order_verified": true,
+      "round_trip_predictions_identical": true,
+      "prediction_smoke_test_rows": 5,
+      "interval_smoke_test": "passed",
+      "conformal_quantile_hours": 399.6668351806784
+    },
+    "synthetic_india": {
+      "bundle": "ml\\artifacts\\phase14_serialized\\v1.0.0\\synthetic_india\\model_bundle.joblib",
+      "metadata": "ml\\artifacts\\phase14_serialized\\v1.0.0\\synthetic_india\\model_metadata.json",
+      "bundle_sha256": "6c606680b642ee26334f5cca8e012b98e4f8d437972dda8616947cd8d7951f6c",
+      "metadata_sha256": "eb5e578ffa6ba9c1643b19539a2c9692ee4aefbb072248a264adf630baa8ea82",
+      "bundle_size_bytes": 378063,
+      "metadata_size_bytes": 3755,
+      "source_artifact_sha256": "0fa5c6ec9541f48f48a692019eaf308cb05b9d3c30adb083adb599bf7e85a8a6",
+      "feature_order_verified": true,
+      "round_trip_predictions_identical": true,
+      "prediction_smoke_test_rows": 5,
+      "interval_smoke_test": "passed",
+      "conformal_quantile_hours": 38.7377689327123
+    }
+  },
+  "original_artifacts_modified": false,
+  "test_partition_accessed": false,
+  "calibration_data_accessed": false,
+  "serialization_round_trip_verified": true
+}

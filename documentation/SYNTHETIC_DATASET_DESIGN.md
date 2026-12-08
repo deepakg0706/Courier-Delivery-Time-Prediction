@@ -1,0 +1,139 @@
+﻿# Synthetic Dataset Design
+
+## 1. Purpose
+
+Create a reproducible synthetic courier delivery dataset to complement
+the real Olist Brazilian E-Commerce dataset.
+
+Synthetic records must remain identifiable and separate from real records.
+
+## 2. Generation Configuration
+
+- Initial target records: 50,000
+- Random seed: 42
+- Format: CSV
+- Location: dataset/raw/synthetic/
+- Geographic context: Indian courier routes
+- Target: actual_delivery_hours
+- Unit: hours
+
+## 3. Proposed Dataset Columns
+
+| Column | Description |
+|---|---|
+| shipment_id | Unique synthetic shipment identifier |
+| dataset_source | synthetic |
+| origin_city | Shipment origin city |
+| origin_state | Origin state |
+| destination_city | Destination city |
+| destination_state | Destination state |
+| country_code | Geographic country code |
+| distance_km | Estimated route distance |
+| package_weight_kg | Package weight |
+| package_volume_cm3 | Package volume |
+| item_count | Number of package items |
+| freight_value | Shipping cost |
+| pickup_hour | Pickup hour |
+| pickup_day_of_week | Pickup weekday |
+| is_weekend | Weekend indicator |
+| purchase_to_carrier_hours | Pre-carrier processing duration |
+| pickup_datetime | Carrier handover/pickup timestamp |
+| actual_delivery_datetime | Actual synthetic delivery timestamp |
+| actual_delivery_hours | Target delivery duration |
+
+## 4. Target Calculation
+
+actual_delivery_hours =
+    actual_delivery_datetime - pickup_datetime
+
+The result must be positive and expressed in hours.
+
+The target must never be used to generate a predictor that leaks
+the delivery outcome.
+
+## 5. Generation Principles
+
+- Use a fixed random seed for reproducibility.
+- Generate varied route distances and package characteristics.
+- Make delivery duration respond to relevant operational factors.
+- Include realistic random variation.
+- Avoid negative or zero delivery durations.
+- Preserve a reasonable long-tail distribution.
+- Keep all generated records labelled synthetic.
+- Do not copy real Olist records and relabel them as synthetic.
+
+## 6. Real Dataset Compatibility
+
+The Olist dataset uses:
+- Seller city/state as origin.
+- Customer city/state as destination.
+- Carrier handover as the target start timestamp.
+- Customer delivery as the target end timestamp.
+- Product and order-item data for package characteristics.
+- Seller/customer geolocation data for possible route-distance estimation.
+
+Some proposed synthetic fields are not directly available in Olist.
+Missing real measurements must not be invented.
+
+## 7. Training and Evaluation Policy
+
+- Keep real and synthetic source files separate.
+- Validate each dataset independently.
+- Evaluate model performance separately by data source.
+- Do not assume synthetic performance represents real-world performance.
+- Do not combine datasets until feature compatibility and domain differences
+  have been assessed.
+- Keep dataset_source as audit metadata, not an automatic predictor.
+
+## 8. Quality Checks
+
+- Unique shipment identifiers.
+- No missing target values.
+- Positive delivery durations.
+- Valid pickup and delivery timestamp chronology.
+- Valid numeric ranges.
+- Valid city/state/country values.
+- Reproducible generation using the fixed seed.
+- No accidental duplication of real records.
+
+## 9. Important Limitation
+
+Olist represents Brazilian e-commerce deliveries from 2016–2018.
+The synthetic dataset represents Indian courier scenarios.
+
+Their geographic and operational distributions differ.
+This difference must be considered during model training and evaluation.
+
+## Finalized Synthetic Dataset — Validation Results
+
+The synthetic courier dataset was regenerated using random seed 42 and independently validated.
+
+**Dataset details**
+- Records: 50,000
+- Columns: 21
+- Output: `dataset/raw/synthetic/synthetic_courier_shipments.csv`
+- Source label: `synthetic_india`
+- Pickup date range: 2025-01-01 to 2026-12-31
+- Random seed: 42
+
+**Route sampling design**
+- Intended route mix: approximately 40% same-state and 60% cross-state.
+- Same-state routes use two different cities within the same state.
+- States with only one listed city are not eligible as same-state route origins.
+- Observed same-state routes: 19,864 (39.73%).
+- Observed cross-state routes: 30,136 (60.27%).
+
+The observed proportions are the result of seeded random sampling and need not equal the intended proportions exactly.
+
+**Delivery duration summary**
+- Mean: 47.45 hours
+- Median: 39.72 hours
+- Standard deviation: 33.58 hours
+- 95th percentile: 111.50 hours
+- Maximum: 240 hours
+- Records reaching the 240-hour cap: 2
+
+**Independent validation**
+The regenerated CSV passed checks for required schema, record count, unique shipment IDs, missing values, timestamp chronology, target calculation, calendar features, cross-state consistency, numeric ranges, and synthetic source labels.
+
+The synthetic target is generated by a simulation formula. Model performance on this dataset must be reported separately and must not be interpreted as proof of real-world courier delivery accuracy.
